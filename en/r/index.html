@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A routine for you · Memento I</title>
+<meta name="description" content="Your habits, your gym and what you eat, in one app and in black and white. No ads, no tracking and, without an account, everything stays on your iPhone.">
+<link rel="icon" href="/icono.png">
+<link rel="apple-touch-icon" href="/icono.png">
+<link rel="alternate" hreflang="es" href="https://mementoi.app/r/">
+<link rel="alternate" hreflang="en" href="https://mementoi.app/en/r/">
+<link rel="stylesheet" href="/estilo.css">
+</head>
+<body>
+<header class="top"><a class="marca" href="/en/"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M27.92 22.85A2.4 2.4 0 0 1 29.83 19L70.17 19A2.4 2.4 0 0 1 72.08 22.85L52.6 48.55A2.4 2.4 0 0 0 52.6 51.45L72.08 77.15A2.4 2.4 0 0 1 70.17 81L29.83 81A2.4 2.4 0 0 1 27.92 77.15L47.4 51.45A2.4 2.4 0 0 0 47.4 48.55Z"/></svg><span>Memento I</span></a><a class="idioma" href="/r/" lang="es">Español</a></header>
+<main>
+<section class="hero rt"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M27.92 22.85A2.4 2.4 0 0 1 29.83 19L70.17 19A2.4 2.4 0 0 1 72.08 22.85L52.6 48.55A2.4 2.4 0 0 0 52.6 51.45L72.08 77.15A2.4 2.4 0 0 1 70.17 81L29.83 81A2.4 2.4 0 0 1 27.92 77.15L47.4 51.45A2.4 2.4 0 0 0 47.4 48.55Z"/></svg><h1 id="n">A routine for you</h1><p class="intro" id="m">Someone shared a Memento I routine with you.</p><ol id="ex"></ol><p><a class="boton" id="abrir" href="mementoi://r">Open in Memento I</a></p><p class="intro">Don&#x27;t have Memento I yet? Find it on the App Store, open it once and tap the link again.</p></section><script>
+(async()=>{const $=id=>document.getElementById(id),c=location.hash.slice(1),a=$('abrir'),T={"ex": "exercises", "bad": "This link isn't complete. Ask them to send it again."};
+a.href='mementoi://r#'+c;document.querySelector('.idioma').href+=location.hash;
+try{const s=atob(c.slice(1).replace(/-/g,'+').replace(/_/g,'/')),b=Uint8Array.from(s,x=>x.charCodeAt(0)),
+p=JSON.parse(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text());
+$('n').textContent=p.n;$('m').textContent=p.ex.length+' '+T.ex;
+$('ex').replaceChildren(...p.ex.map(e=>{const li=document.createElement('li'),k=e.plan&&e.plan.length?e.plan.filter(q=>q.t!=='c'):null;
+li.textContent=e.n+' · '+(k?k.length+' × '+(k[0]?k[0].r:''):e.s+' × '+e.r);return li;}));}
+catch(e){$('m').textContent=T.bad;a.hidden=true;}})();
+</script>
+</main>
+<footer><nav><a href="/en/privacy/">Privacy</a><a href="/en/terms/">Terms</a><a href="/en/support/">Support</a><a href="mailto:soporte@mementoi.app">soporte@mementoi.app</a></nav>© 2026 Javier Almenara Herrera</footer>
+</body>
+</html>
